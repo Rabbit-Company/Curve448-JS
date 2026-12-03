@@ -1,0 +1,62 @@
+{
+	"name": "@rabbit-company/curve448",
+	"version": "1.0.0",
+	"main": "./module/curve448.js",
+	"types": "./module/curve448.d.ts",
+	"exports": {
+		".": {
+			"types": "./module/curve448.d.ts",
+			"default": "./module/curve448.js"
+		}
+	},
+	"description": "Ed448 signatures and X448 key agreement for JavaScript, compiled to WebAssembly from RustCrypto",
+	"type": "module",
+	"sideEffects": false,
+	"homepage": "https://github.com/Rabbit-Company/Curve448-JS",
+	"funding": "https://rabbit-company.com/donation",
+	"author": "Rabbit Company <info@rabbit-company.com>",
+	"license": "MIT",
+	"private": false,
+	"scripts": {
+		"build-rust": "cargo test --release && wasm-pack build --target web --out-name curve448_wasm --scope rabbit-company && bun embed-wasm.ts",
+		"build": "bun run build.ts",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit"
+	},
+	"files": [
+		"module/curve448.js",
+		"module/curve448.d.ts"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Rabbit-Company/Curve448-JS.git"
+	},
+	"contributors": [
+		"Rabbit Company <info@rabbit-company.com> (https://github.com/Rabbit-Company)"
+	],
+	"bugs": {
+		"url": "https://github.com/Rabbit-Company/Curve448-JS/issues",
+		"email": "info@rabbit-company.com"
+	},
+	"keywords": [
+		"ed448",
+		"x448",
+		"curve448",
+		"goldilocks",
+		"eddsa",
+		"ecdh",
+		"rfc-8032",
+		"rfc-7748",
+		"signature",
+		"key-agreement",
+		"openpgp",
+		"wasm",
+		"security"
+	],
+	"devDependencies": {
+		"@rabbit-company/logger": "^5.6.1",
+		"@types/bun": "^1.4.5",
+		"bun-plugin-dts": "^0.4.0",
+		"wasm-pack": "^0.15.1"
+	}
+}

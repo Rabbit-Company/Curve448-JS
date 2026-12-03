@@ -1,0 +1,8 @@
+{
+	"name": "@rabbit-company/curve448",
+	"version": "1.0.0",
+	"exports": "./src/curve448.ts",
+	"publish": {
+		"include": ["LICENSE", "README.md", "src/curve448.ts", "src/curve448_wasm.js", "src/curve448_wasm.d.ts", "src/curve448_wasm_base64.ts"]
+	}
+}
